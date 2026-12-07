@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gegl-wavelet: wavelet sharpen and denoise as GEGL filters for GIMP 3</title>
+<meta name="description" content="Marco Rossini's wavelet sharpen and wavelet denoise as GEGL operations: non-destructive filters for GIMP 3 that preview on the canvas and stay editable in the layer's filter list.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="gegl-wavelet: wavelet sharpen and denoise as GEGL filters">
+<meta property="og:description" content="Marco Rossini's wavelet filters as non-destructive GEGL filters for GIMP 3: on-canvas preview with split view, editable until merged.">
+<meta property="og:url" content="https://sandbranch.github.io/gegl-wavelet/">
+<meta property="og:image" content="https://sandbranch.github.io/gegl-wavelet/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="family" aria-label="The wavelet filters">
+  <div class="wrap">
+    <span class="lead">Marco Rossini's wavelet filters for GIMP 3:</span>
+    <a href="https://sandbranch.github.io/gimp-wavelet-denoise/">Wavelet denoise</a>
+    <a href="https://sandbranch.github.io/gimp-wavelet-sharpen/">Wavelet sharpen</a>
+    <a href="https://sandbranch.github.io/gegl-wavelet/" aria-current="page">gegl-wavelet (both as GEGL filters)</a>
+  </div>
+</nav>
+
+<header class="mast">
+  <div class="wrap grid">
+    <div>
+      <h1 style="white-space:nowrap">gegl-<span>wavelet</span></h1>
+      <p class="lede">Marco Rossini's wavelet filters as GEGL operations, so they run in GIMP 3 as non-destructive filters: they show up under Filters &gt; Enhance, preview on the canvas with split view, and stay editable in the layer's filter list (Fx) until merged.</p>
+      <p class="submitted">Two operations, <code style="background:none;color:inherit;padding:0">wavelet:sharpen</code> and <code style="background:none;color:inherit;padding:0">wavelet:denoise</code>, made from the GIMP 3 ports of <a href="https://sandbranch.github.io/gimp-wavelet-sharpen/">Wavelet sharpen</a> and <a href="https://sandbranch.github.io/gimp-wavelet-denoise/">Wavelet denoise</a>. Version 0.1.</p>
+    </div>
+    <svg class="graph" viewBox="0 0 360 250" role="img" aria-labelledby="graph-title">
+      <title id="graph-title">A GEGL graph: the layer flows through wavelet:denoise and wavelet:sharpen to the output</title>
+      <g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="13">
+        <rect x="20" y="10" width="140" height="34" fill="none" stroke="#b9b09a" stroke-dasharray="4 3"/>
+        <text x="90" y="32" fill="#b9b09a" text-anchor="middle">layer</text>
+        <line x1="90" y1="44" x2="90" y2="70" stroke="#c9a845" stroke-width="2"/>
+        <rect x="20" y="70" width="210" height="48" fill="#3a372f" stroke="#c9a845" stroke-width="1.5"/>
+        <text x="34" y="99" fill="#f1ead6">wavelet:denoise</text>
+        <circle cx="90" cy="70" r="4" fill="#c9a845"/><circle cx="90" cy="118" r="4" fill="#c9a845"/>
+        <line x1="90" y1="118" x2="90" y2="144" stroke="#c9a845" stroke-width="2"/>
+        <rect x="20" y="144" width="210" height="48" fill="#3a372f" stroke="#c9a845" stroke-width="1.5"/>
+        <text x="34" y="173" fill="#f1ead6">wavelet:sharpen</text>
+        <circle cx="90" cy="144" r="4" fill="#c9a845"/><circle cx="90" cy="192" r="4" fill="#c9a845"/>
+        <line x1="90" y1="192" x2="90" y2="212" stroke="#c9a845" stroke-width="2"/>
+        <rect x="20" y="212" width="140" height="34" fill="none" stroke="#b9b09a" stroke-dasharray="4 3"/>
+        <text x="90" y="234" fill="#b9b09a" text-anchor="middle">output</text>
+        <text x="246" y="76" fill="#b9b09a" font-size="11">input pad</text>
+        <text x="246" y="122" fill="#b9b09a" font-size="11">output pad</text>
+        <text x="246" y="99" fill="#c9a845" font-size="11">editable</text>
+        <text x="246" y="173" fill="#c9a845" font-size="11">editable</text>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<div class="wrap page">
+<main>
+
+  <h2>Two operations</h2>
+  <table class="ops">
+    <thead><tr><th>Operation</th><th>Status</th><th>Based on</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">wavelet:sharpen</td><td>working</td><td><a href="https://sandbranch.github.io/gimp-wavelet-sharpen/">gimp-wavelet-sharpen</a></td></tr>
+      <tr><td class="mono">wavelet:denoise</td><td>working</td><td><a href="https://sandbranch.github.io/gimp-wavelet-denoise/">gimp-wavelet-denoise</a></td></tr>
+    </tbody>
+  </table>
+  <p>The same algorithms are also available as classic GIMP 3 plug-ins, which have their own dialogs and can be called from scripts. The plug-ins apply their result directly to the layer; these filters keep it editable.</p>
+
+  <section class="op" aria-labelledby="op-sharpen">
+    <header>
+      <h2 id="op-sharpen">wavelet:sharpen</h2>
+      <span class="meta">Wavelet Sharpen &middot; Filters &gt; Enhance &middot; categories: enhance:sharpen &middot; pads: input, output</span>
+    </header>
+    <div class="body">
+      <p>Sharpens the image using wavelets. The results equal those of the plug-in: identical on 8-bit images and within one step on 16-bit images in our tests. The image is processed as float in its own colour space, so any precision is kept. The alpha channel is never sharpened.</p>
+      <div class="prop">
+        <div class="label">Amount</div>
+        <div class="desc">Adjusts the amount of sharpening applied.</div>
+        <div class="spec"><b>name:</b> amount <b>type:</b> double <b>default:</b> 0.0 <b>range:</b> 0.0 to 10.0</div>
+      </div>
+      <div class="prop">
+        <div class="label">Radius</div>
+        <div class="desc">Adjusts the radius of the sharpening. For very unsharp images use higher values.</div>
+        <div class="spec"><b>name:</b> radius <b>type:</b> double <b>default:</b> 0.50 <b>range:</b> 0.00 to 2.00</div>
+      </div>
+      <div class="prop">
+        <div class="label">Sharpen luminance only</div>
+        <div class="desc">Sharpens the YCbCr luminance channel only. This avoids colour artifacts and makes the sharpening faster.</div>
+        <div class="spec"><b>name:</b> luminance <b>type:</b> boolean <b>default:</b> true</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="op" aria-labelledby="op-denoise">
+    <header>
+      <h2 id="op-denoise">wavelet:denoise</h2>
+      <span class="meta">Wavelet Denoise &middot; Filters &gt; Enhance &middot; categories: enhance:noise-reduction &middot; pads: input, output</span>
+    </header>
+    <div class="body">
+      <p>Removes noise using wavelets, with separate settings for brightness and colour noise. YCbCr and CIELAB separate brightness from colour, so colour noise can be removed strongly while detail in the brightness channel is left alone. The slider labels follow the colour model, for example "Luminance (Y) threshold" and "Blue chroma (Cb) threshold" in YCbCr, or "Lightness (L*)" and "Green-red (a*)" in CIELAB.</p>
+      <div class="prop">
+        <div class="label">Color model</div>
+        <div class="desc">The colour model in which the channels are denoised. Ignored for grayscale images.</div>
+        <div class="spec"><b>name:</b> color-model <b>type:</b> enum <b>values:</b> ycbcr, lab, rgb <b>default:</b> ycbcr</div>
+      </div>
+      <div class="prop">
+        <div class="label">Threshold and softness, first channel (Y, L* or red)</div>
+        <div class="desc">The threshold is the value below which everything is considered noise, from 0 (none) to 10. The higher the softness, the more noise remains. For grayscale images only this channel is used.</div>
+        <div class="spec"><b>name:</b> threshold-1 <b>default:</b> 0.00 <b>range:</b> 0 to 10 &middot; <b>name:</b> softness-1 <b>default:</b> 0.00 <b>range:</b> 0 to 1</div>
+      </div>
+      <div class="prop">
+        <div class="label">Second channel (Cb, a* or green)</div>
+        <div class="spec"><b>name:</b> threshold-2 <b>default:</b> 0.40 &middot; <b>name:</b> softness-2 <b>default:</b> 0.00</div>
+      </div>
+      <div class="prop">
+        <div class="label">Third channel (Cr, b* or blue)</div>
+        <div class="spec"><b>name:</b> threshold-3 <b>default:</b> 0.40 &middot; <b>name:</b> softness-3 <b>default:</b> 0.00</div>
+      </div>
+      <div class="prop">
+        <div class="label">Denoise alpha</div>
+        <div class="desc">The alpha channel is denoised only when this is checked, which also shows its two sliders.</div>
+        <div class="spec"><b>name:</b> denoise-alpha <b>type:</b> boolean <b>default:</b> false &middot; threshold-alpha, softness-alpha <b>default:</b> 0.00</div>
+      </div>
+      <p>The noise is measured over the whole layer, so the filter always processes all of it. The results equal those of the plug-in on the whole image: identical in our tests on 8-bit and 16-bit, colour and grayscale images, except rounding in single pixels. Grayscale layers, such as microscopy images, are processed as grayscale at their full precision. Negative values of floating point images keep their sign in the CIELAB model, where the plug-in's code computes NaN from them.</p>
+      <p>The plug-in's single channel preview and "Hold to compare" are not part of the filter; GIMP's split view compares the result with the original instead.</p>
+    </div>
+  </section>
+
+  <h2>Getting it</h2>
+  <p>There is no published release yet; a prebuilt release is coming. Until then, build it from source, for the native GIMP 3. It needs meson, ninja, a C compiler and the GEGL development files, version 0.4.62 or newer. On Debian and Ubuntu:</p>
+<pre><code>sudo apt install gimp libgimp-3.0-dev meson ninja-build</code></pre>
+  <p>GIMP loads user operations of GEGL from <code>~/.local/share/gegl-0.4/plug-ins</code>:</p>
+<pre><code>git clone https://github.com/sandbranch/gegl-wavelet.git
+cd gegl-wavelet
+meson setup build -Dmoduledir=$HOME/.local/share/gegl-0.4/plug-ins
+ninja -C build install</code></pre>
+  <p>Restart GIMP after installing. Both filters are then under <b>Filters &gt; Enhance</b>.</p>
+
+  <h2>Tests</h2>
+  <p><code>tests/run.sh</code> builds the operations into <code>tests/output</code> (with <code>gimp-build.sh</code> of <a href="https://github.com/sandbranch/gimp-devtools">gimp-devtools</a> next to this repository) and runs them with the native GEGL that GIMP uses, without a window and without touching installed operations. It prints PASS or FAIL per check:</p>
+  <ul>
+    <li>GEGL's command line on a test image: denoise removes noise and keeps edges, sharpen steepens edges and keeps flat areas. The chains it runs are <code>wavelet:denoise threshold-1=2 threshold-2=2 threshold-3=2</code> and <code>wavelet:sharpen amount=1 radius=0.5</code>.</li>
+    <li><code>tests/check.py</code>: the results against a numpy version of the plug-ins' algorithms, on RGB and grayscale, with and without alpha, in all colour models, on images from 1 x 1 pixel to above the largest wavelet scale. Rendering in tiles, with one or more threads, with small GEGL tiles and at another image origin must give the same result bit for bit. Also values outside [0,1], NaN and infinity, inputs without bounds and too little memory.</li>
+    <li>The same checks again on a build with AddressSanitizer and UndefinedBehaviorSanitizer.</li>
+  </ul>
+  <p>It needs python3 with numpy, PIL and GEGL's GObject introspection (<code>gir1.2-gegl-0.4</code> on Debian and Ubuntu).</p>
+
+  <h2>Credits and license</h2>
+  <div class="credits">
+    <p>The algorithms are <b>Marco Rossini</b>'s, from his GIMP plug-ins <a href="https://github.com/mrossini-ethz/gimp-wavelet-sharpen">wavelet sharpen</a> and <a href="https://github.com/mrossini-ethz/gimp-wavelet-denoise">wavelet denoise</a> (2008), which first appeared on the GIMP Plugin Registry. Some of their code is copied or altered from <a href="https://ufraw.sourceforge.net/">UFRaw</a> by Udi Fuchs, and the denoise algorithm came to UFRaw from <a href="https://www.dechifro.org/dcraw/">dcraw</a> by Dave Coffin. The GEGL operations are by sandbranch.</p>
+    <p>Each operation keeps the license of its plug-in: <code>wavelet:sharpen</code> is GPL version 2 or later, <code>wavelet:denoise</code> is GPL version 2 only. See <a href="https://github.com/sandbranch/gegl-wavelet/blob/main/COPYING">COPYING</a>.</p>
+  </div>
+
+</main>
+
+<aside>
+  <div class="box">
+    <h2>At a glance</h2>
+    <dl>
+      <dt>Version</dt><dd>0.1</dd>
+      <dt>Release</dt><dd>Not published yet: build from source</dd>
+      <dt>Needs</dt><dd>GIMP 3 (native), GEGL 0.4.62 or newer</dd>
+      <dt>Menu</dt><dd>Filters &gt; Enhance &gt; Wavelet Sharpen, Wavelet Denoise</dd>
+      <dt>License</dt><dd>GPL 2 or later (sharpen), GPL 2 (denoise)</dd>
+      <dt>Source</dt><dd><a href="https://github.com/sandbranch/gegl-wavelet">sandbranch/gegl-wavelet</a></dd>
+      <dt>Problems</dt><dd><a href="https://github.com/sandbranch/gegl-wavelet/issues">Report an issue</a></dd>
+    </dl>
+    <ul class="tags" aria-label="Categories">
+      <li>enhance:sharpen</li><li>enhance:noise-reduction</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h2>Plug-in or filter?</h2>
+    <p style="margin:0 0 8px">The filters: preview on the canvas, split view, editable later in the Fx list.</p>
+    <p style="margin:0">The plug-ins (<a href="https://sandbranch.github.io/gimp-wavelet-denoise/">denoise</a>, <a href="https://sandbranch.github.io/gimp-wavelet-sharpen/">sharpen</a>): their own dialogs, single channel preview, callable from scripts, applied directly to the layer.</p>
+  </div>
+</aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>gegl-wavelet, wavelet filters for GIMP 3. Source and issues on <a href="https://github.com/sandbranch/gegl-wavelet">GitHub</a>.</p>
+    <p>Siblings: <a href="https://sandbranch.github.io/gimp-wavelet-denoise/">Wavelet denoise</a> and <a href="https://sandbranch.github.io/gimp-wavelet-sharpen/">Wavelet sharpen</a>. More GIMP 3 filters at <a href="https://github.com/sandbranch">github.com/sandbranch</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>
