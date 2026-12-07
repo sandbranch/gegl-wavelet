@@ -106,3 +106,12 @@ footer a { color: var(--gold); text-decoration-color: rgba(201,168,69,.5); }
   .mast .lede { font-size: 15.5px; }
   .op > header, .op .body { padding-left: 14px; padding-right: 14px; }
 }
+
+/* before/after pairs on real photos */
+.pair { margin: 1.4em 0 1.8em; }
+.pair .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pair figure { margin: 0; }
+.pair img { display: block; width: 100%; height: auto; border: 1px solid rgba(0,0,0,.25); }
+.pair .lbl { font-size: .8em; letter-spacing: .08em; text-transform: uppercase; margin: .3em 0 0; opacity: .75; }
+.pair figcaption.note { font-size: .85em; margin-top: .6em; line-height: 1.45; }
+@media (max-width: 560px) { .pair .two { grid-template-columns: 1fr; } }

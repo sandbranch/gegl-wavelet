@@ -60,6 +60,26 @@
 <div class="wrap page">
 <main>
 
+  <h2>On real photos</h2>
+  <div class="pair">
+    <div class="two">
+      <figure><img src="img/denoise-before.jpg" width="800" height="480" alt="Night photo of an airliner on a runway at ISO 1600, the dark sky full of coloured grain"><p class="lbl">Before</p></figure>
+      <figure><img src="img/denoise-after.jpg" width="800" height="480" alt="The same crop after wavelet denoise: the sky is smooth, the aircraft's edges and lights are kept"><p class="lbl">After</p></figure>
+    </div>
+    <figcaption class="note">A 100&nbsp;% crop of an ISO 1600 night shot (Canon PowerShot G10), YCbCr with thresholds Y&nbsp;3, Cb&nbsp;5, Cr&nbsp;5.
+    Photo: <a href="https://commons.wikimedia.org/wiki/File:Airport_night_ISO_1600.jpg">Airport night ISO 1600</a> by Downtowngal, Wikimedia Commons, CC0.
+    Made with <code>wavelet:denoise</code> from gegl-wavelet, which gives the same result as the plug-in; <code>tools/make-examples.sh</code> on this page's branch rebuilds it.</figcaption>
+  </div>
+  <div class="pair">
+    <div class="two">
+      <figure><img src="img/sharpen-before.jpg" width="800" height="480" alt="Detail of the dome of Kirkgate Market, Leeds, slightly soft"><p class="lbl">Before</p></figure>
+      <figure><img src="img/sharpen-after.jpg" width="800" height="480" alt="The same detail after wavelet sharpen: the panel seams and the stone edges are crisper"><p class="lbl">After</p></figure>
+    </div>
+    <figcaption class="note">The dome of Kirkgate Market, Leeds, shown at 200&nbsp;%, amount 1, radius 0.5, luminance only.
+    Photo: <a href="https://commons.wikimedia.org/wiki/File:Kirkgate_Market_02.jpg">Kirkgate Market 02</a> by Immanuel Giel, Wikimedia Commons, CC0.
+    Made with <code>wavelet:sharpen</code> from gegl-wavelet, which gives the same result as the plug-in; <code>tools/make-examples.sh</code> on this page's branch rebuilds it.</figcaption>
+  </div>
+
   <h2>Two operations</h2>
   <table class="ops">
     <thead><tr><th>Operation</th><th>Status</th><th>Based on</th></tr></thead>
