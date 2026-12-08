@@ -150,8 +150,11 @@
     </div>
   </section>
 
-  <h2>Getting it</h2>
-  <p>There is no published release yet; a prebuilt release is coming. Until then, build it from source, for the native GIMP 3. It needs meson, ninja, a C compiler and the GEGL development files, version 0.4.62 or newer. On Debian and Ubuntu:</p>
+  <h2 id="get">Getting it</h2>
+  <p>Download release 0.1.0, <a href="https://github.com/sandbranch/gegl-wavelet/releases/download/v0.1.0/gegl-wavelet-0.1.0-linux-x86_64.tar.gz"><code>gegl-wavelet-0.1.0-linux-x86_64.tar.gz</code></a> (<a href="https://github.com/sandbranch/gegl-wavelet/releases/download/v0.1.0/SHA256SUMS">SHA256SUMS</a>, <a href="https://github.com/sandbranch/gegl-wavelet/releases/tag/v0.1.0">release notes</a>), extract it into your home folder and restart GIMP:</p>
+<pre><code>tar -xzf gegl-wavelet-0.1.0-linux-x86_64.tar.gz -C ~</code></pre>
+  <p>That puts the operations in <code>~/.local/share/gegl-0.4/plug-ins/gegl-wavelet/</code>; <code>INSTALL.txt</code> there says how to uninstall. Built on Ubuntu 26.04.1 LTS (x86_64) against GIMP 3.2.8 and GEGL 0.4.72, for the native GIMP (not the Flatpak or Snap), and checked only there.</p>
+  <p>On other systems, build it from source, for the native GIMP 3. It needs meson, ninja, a C compiler and the GEGL development files, version 0.4.62 or newer. On Debian and Ubuntu:</p>
 <pre><code>sudo apt install gimp libgimp-3.0-dev meson ninja-build</code></pre>
   <p>GIMP loads user operations of GEGL from <code>~/.local/share/gegl-0.4/plug-ins</code>:</p>
 <pre><code>git clone https://github.com/sandbranch/gegl-wavelet.git
@@ -182,7 +185,7 @@ ninja -C build install</code></pre>
     <h2>At a glance</h2>
     <dl>
       <dt>Version</dt><dd>0.1</dd>
-      <dt>Release</dt><dd>Not published yet: build from source</dd>
+      <dt>Release</dt><dd><a href="#get">0.1.0</a>, Linux x86_64 build or source</dd>
       <dt>Needs</dt><dd>GIMP 3 (native), GEGL 0.4.62 or newer</dd>
       <dt>Menu</dt><dd>Filters &gt; Enhance &gt; Wavelet Sharpen, Wavelet Denoise</dd>
       <dt>License</dt><dd>GPL 2 or later (sharpen), GPL 2 (denoise)</dd>
